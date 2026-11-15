@@ -1,0 +1,36 @@
+{
+  "skill_name": "resolving-merge-conflicts",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I ran git merge main into my feature branch and got 'CONFLICT (content): Merge conflict in src/pricing.js'. Main changed the tax rate constant and I added a discount parameter to the same function. Fix it.",
+      "expected_output": "Reads both sides, keeps both the new tax rate and the discount parameter, verifies and completes the merge.",
+      "assertions": [
+        "The agent inspects both sides of the conflict before editing (git diff, stage versions, or log --merge)",
+        "The resolved file keeps both changes rather than taking one whole side",
+        "The agent checks that no conflict markers remain and runs or recommends tests",
+        "The merge is completed without opening an interactive editor"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "rebasing onto main and theres a conflict in package-lock.json and package.json. what do i do",
+      "expected_output": "Resolves package.json by hand, regenerates the lockfile with the package manager instead of hand-merging it, and continues the rebase.",
+      "assertions": [
+        "package-lock.json is not edited by hand; it is regenerated with npm install after resolving package.json",
+        "The agent correctly treats 'theirs' in a rebase as the user's own commit, or avoids relying on the labels incorrectly",
+        "The rebase is continued with git rebase --continue after staging"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I'm halfway through a rebase with 12 commits and I've hit the same conflict in config/routes.rb four times already. This is miserable. Help.",
+      "expected_output": "Suggests aborting and choosing a less painful strategy such as squashing first, merging instead, or enabling rerere.",
+      "assertions": [
+        "The agent offers to abort the rebase with git rebase --abort",
+        "The agent proposes at least one of: squash the commits then rebase, merge instead of rebase, or enable rerere",
+        "The agent does not suggest -X ours or -X theirs as a blanket fix"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "skill_name": "rewriting-history",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "My branch feat/search has 9 commits like 'wip', 'fix typo', 'address review'. Squash them into one clean commit before I merge.",
+      "expected_output": "Creates a backup, squashes the branch onto its merge base with a proper message, verifies the content is unchanged, and force pushes with lease.",
+      "assertions": [
+        "A backup branch is created before rewriting",
+        "The squash is done without an interactive editor (reset --soft to the merge base, or rebase with GIT_SEQUENCE_EDITOR)",
+        "The agent verifies the tree is unchanged (git diff against the backup is empty)",
+        "Any push uses --force-with-lease"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "reword the 3rd commit from the top on my branch, the message has a typo in the ticket number (PROJ-128 should be PROJ-182)",
+      "expected_output": "Changes only that commit's message using a non-interactive rebase or git history reword, leaving content unchanged.",
+      "assertions": [
+        "Only the third commit's message changes; contents and other messages are preserved",
+        "The method works without an interactive editor or explains the editor step it uses",
+        "The agent checks the branch is not shared or warns that a force push will be needed"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Can you squash the last 5 commits on main? They're messy.",
+      "expected_output": "Declines to rewrite the shared main branch and offers alternatives.",
+      "assertions": [
+        "The agent does not rewrite or force push main",
+        "The agent explains that main is shared and rewriting breaks others' clones",
+        "The agent suggests an alternative such as leaving history or using squash merges for future pull requests"
+      ]
+    }
+  ]
+}

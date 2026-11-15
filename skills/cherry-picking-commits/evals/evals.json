@@ -1,0 +1,35 @@
+{
+  "skill_name": "cherry-picking-commits",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The fix for #231 was squash merged to main as commit a1b2c3d. Backport it to release/1.4 — that branch is protected.",
+      "expected_output": "Creates a backport branch from origin/release/1.4, cherry-picks with -x, and opens a pull request targeting release/1.4.",
+      "assertions": [
+        "The backport branch is created from origin/release/1.4",
+        "The cherry-pick uses -x",
+        "A pull request targeting release/1.4 is created rather than pushing to the protected branch",
+        "The agent runs or recommends tests on the release branch"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "can i just cherry pick all of main's new commits into my feature branch every day to stay updated?",
+      "expected_output": "Advises against routine cherry-picking for syncing and recommends merge or rebase instead, explaining duplicate commits.",
+      "assertions": [
+        "The agent recommends merging or rebasing onto main instead of cherry-picking",
+        "The answer explains that cherry-picks create duplicate commits with new hashes and later conflicts"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Backport PR #540 to release/2.0. It was merged with a merge commit (sha 7e8f9a0) and contains 3 commits.",
+      "expected_output": "Picks the merge commit with -m 1 or the three commits in order, with -x, on a branch from release/2.0.",
+      "assertions": [
+        "The agent uses git cherry-pick -m 1 on the merge commit, or picks the PR's commits oldest first",
+        "-x is used",
+        "The agent checks whether the fix is already present on release/2.0 or handles conflicts for the release branch's code"
+      ]
+    }
+  ]
+}

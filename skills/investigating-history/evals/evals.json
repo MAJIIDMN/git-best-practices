@@ -1,0 +1,36 @@
+{
+  "skill_name": "investigating-history",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "test/limits.test.ts passes on v1.4.0 but fails on main now. There are about 600 commits in between. Find the commit that broke it.",
+      "expected_output": "Runs an automated git bisect between v1.4.0 and HEAD with the focused test, reports the first bad commit, and resets.",
+      "assertions": [
+        "The agent checks the working tree is clean before bisecting",
+        "git bisect is started with HEAD as bad and v1.4.0 as good",
+        "git bisect run is used with a command that runs the specific failing test",
+        "The session ends with git bisect reset and the first bad commit is reported with context"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "why is there a 'sleep(250)' in src/queue/worker.js? seems pointless",
+      "expected_output": "Finds the commit that introduced the sleep via blame or pickaxe, reads its message and pull request, and explains the original reason.",
+      "assertions": [
+        "The agent uses git blame on the line or git log -S 'sleep(250)' to find the introducing commit",
+        "The agent reads that commit's full message and looks for the associated pull request or issue",
+        "The answer reports the reason found, or states clearly that history does not explain it"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Is the fix from commit 9f3c2ab included in our v2.1.0 release? It may have been cherry-picked to release/2.1.",
+      "expected_output": "Checks ancestry and also looks for a cherry-picked copy with a different hash.",
+      "assertions": [
+        "The agent checks direct ancestry with git merge-base --is-ancestor or git tag --contains",
+        "The agent also checks for a cherry-picked equivalent (grep for 'cherry picked from commit', git log --cherry-mark, or patch-id)",
+        "The answer is a clear yes or no with the evidence"
+      ]
+    }
+  ]
+}

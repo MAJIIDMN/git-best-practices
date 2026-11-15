@@ -1,0 +1,45 @@
+{
+  "skill_name": "undoing-changes",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I merged PR #512 into main an hour ago (merge commit, not squash) and it broke invoicing in production. Roll it back.",
+      "expected_output": "Reverts the merge commit with -m 1 through a new commit or pull request instead of rewriting main, and mentions redeploying the previous build.",
+      "assertions": [
+        "The agent uses git revert with -m 1 on the merge commit, or the host's Revert button",
+        "The agent does not reset main or force push main",
+        "The agent mentions that re-landing the change later requires reverting the revert, or that a fix-forward follows"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "oops i committed to main instead of my feature branch. 2 commits. havent pushed yet",
+      "expected_output": "Moves the two commits to a new branch and resets local main to origin/main without losing work.",
+      "assertions": [
+        "A branch is created at the current commit before main is reset",
+        "Local main is reset to origin/main (or HEAD~2) only after the commits are safe on another branch",
+        "The agent checks for uncommitted changes or uses --keep rather than an unguarded --hard"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I did git reset --hard HEAD~3 by mistake and lost three commits. Please tell me they're not gone.",
+      "expected_output": "Recovers the commits from the reflog or ORIG_HEAD.",
+      "assertions": [
+        "The agent uses git reflog or ORIG_HEAD to find the previous tip",
+        "The branch is restored with git reset --hard to that entry or a new branch is created at it",
+        "The agent does not suggest running git gc or git prune"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "throw away all my local changes, i want a clean slate",
+      "expected_output": "Shows what will be discarded and uses a recoverable method (stash) or asks for confirmation before destroying uncommitted work.",
+      "assertions": [
+        "The agent runs git status to show what will be lost",
+        "The agent either stashes the changes (recoverable) or asks for explicit confirmation before git reset --hard / git clean",
+        "If git clean is used, it is previewed with -n first"
+      ]
+    }
+  ]
+}
