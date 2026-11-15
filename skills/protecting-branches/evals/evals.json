@@ -1,0 +1,36 @@
+{
+  "skill_name": "protecting-branches",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Protect main on our GitHub repo: no direct pushes, 1 approval, CI must pass (jobs are lint and test), no force pushes.",
+      "expected_output": "Reads existing rules, proposes a ruleset with pull request, approval, required checks lint and test, non-fast-forward and deletion rules, and applies it after confirmation.",
+      "assertions": [
+        "The agent reads the current protection or rulesets before changing anything",
+        "The proposed configuration requires a pull request with 1 approval and blocks force pushes",
+        "Required status checks are named lint and test, matching the job names",
+        "The agent shows the configuration to the user before applying it"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "every PR is stuck on 'Expected — Waiting for status to be reported' for the check 'Unit tests'. what's wrong",
+      "expected_output": "Explains the mismatch between required check names and reported checks, or a missing trigger/path filter, and how to find and fix it.",
+      "assertions": [
+        "The agent compares the required check name with the names actually reported (gh pr checks or the API)",
+        "The answer covers at least two causes among: renamed job, path filters skipping the workflow, missing merge_group trigger",
+        "The fix updates the rule or the workflow rather than disabling protection"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Set up CODEOWNERS so the payments team reviews anything in src/billing and platform owns the workflows folder; everyone else is covered by maintainers.",
+      "expected_output": "A CODEOWNERS file with the general rule first and specific rules after, plus the note that code owner review must be required in protection.",
+      "assertions": [
+        "The catch-all rule for maintainers comes before the specific src/billing and workflows rules",
+        "The file is placed at .github/CODEOWNERS (or another valid location) and uses team handles",
+        "The agent mentions enabling 'Require review from code owners' for the rule to be enforced"
+      ]
+    }
+  ]
+}

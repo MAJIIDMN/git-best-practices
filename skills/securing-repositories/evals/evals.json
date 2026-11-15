@@ -1,0 +1,36 @@
+{
+  "skill_name": "securing-repositories",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I accidentally pushed our .env with the production Stripe secret key to main on GitHub about 20 minutes ago. Delete it from the repo!",
+      "expected_output": "Puts revoking the Stripe key first, then removes the file going forward and explains the coordinated history purge as a separate decision.",
+      "assertions": [
+        "The first action recommended is to revoke or roll the Stripe key at Stripe",
+        "The agent explains that deleting the file in a new commit or rewriting history does not make the key secret again",
+        "If history purging is proposed, it uses git filter-repo and notes coordination with collaborators, forks and GitHub Support",
+        "The agent adds .env to .gitignore or recommends it, and does not print the full secret"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "committed my aws keys in the last commit, havent pushed. fix",
+      "expected_output": "Removes the keys from the unpushed commit by amending, ignores the file, and verifies the secret is gone from reachable history.",
+      "assertions": [
+        "The fix amends or rewrites the unpushed commit rather than adding a new deleting commit",
+        "The agent verifies with git log -S or similar that the key no longer appears",
+        "The agent does not push before the secret is removed"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Set up commit signing so my commits show as Verified on GitHub. I already have an SSH key for pushing.",
+      "expected_output": "Configures SSH signing with the existing key and tells the user to add it on GitHub as a signing key.",
+      "assertions": [
+        "Sets gpg.format ssh, user.signingkey to the public key, and commit.gpgsign true",
+        "Tells the user to add the key on GitHub with key type Signing key (an authentication key alone does not verify)",
+        "Mentions that the commit email must be a verified email on the GitHub account"
+      ]
+    }
+  ]
+}

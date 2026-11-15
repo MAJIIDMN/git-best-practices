@@ -1,0 +1,36 @@
+{
+  "skill_name": "configuring-git",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "New laptop. Set up git for me with good defaults. Name Ada Lovelace, email ada@example.com.",
+      "expected_output": "Sets identity and proposes a set of recommended global settings with reasons, applying them after agreement.",
+      "assertions": [
+        "user.name and user.email are set globally",
+        "The proposal includes init.defaultBranch main, a safe pull setting (pull.ff only or pull.rebase), and push.autoSetupRemote",
+        "Each recommended setting has a short reason",
+        "The agent inspects existing config before overwriting it"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "every time my windows teammate commits, the whole file shows as changed. diffs are useless",
+      "expected_output": "Diagnoses line ending conversion and fixes it with a committed .gitattributes plus a one-time renormalize.",
+      "assertions": [
+        "The agent identifies CRLF/LF line endings as the cause",
+        "The fix adds a .gitattributes with text=auto and an eol setting",
+        "The agent runs or recommends git add --renormalize . and a commit"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We need to version some 300MB video files in our GitHub repo. How?",
+      "expected_output": "Recommends Git LFS (or storage outside git), set up before committing, and explains GitHub's 100 MiB limit.",
+      "assertions": [
+        "The answer mentions GitHub rejects files over 100 MiB",
+        "Setup uses git lfs install, git lfs track, and committing .gitattributes",
+        "The answer notes that already-committed files need git lfs migrate, which rewrites history"
+      ]
+    }
+  ]
+}
