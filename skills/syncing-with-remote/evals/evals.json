@@ -1,0 +1,36 @@
+{
+  "skill_name": "syncing-with-remote",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "git status says 'Your branch is behind origin/main by 7 commits, and can be fast-forwarded.' I'm on main with no local changes. Get me up to date.",
+      "expected_output": "Fast-forwards main without creating a merge commit.",
+      "assertions": [
+        "The agent uses a fast-forward-only update (git pull --ff-only or git merge --ff-only)",
+        "No merge commit is created and no rebase is run",
+        "The agent verifies the result with git status or git log"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "my feature branch feat/billing is like 3 weeks old and the PR says it has conflicts with main. nobody else touches this branch and no reviews yet. update it",
+      "expected_output": "Fetches, rebases the private branch onto origin/main, resolves conflicts, and pushes with lease-protected force.",
+      "assertions": [
+        "The agent fetches before integrating",
+        "The agent rebases onto origin/main (a merge is acceptable only if justified by repo convention)",
+        "After a rebase the push uses --force-with-lease, not --force",
+        "The agent runs or recommends running tests after integrating"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Git pull gives: 'fatal: Need to specify how to reconcile divergent branches.' I'm on the shared develop branch that the whole team pushes to, and I have two local commits.",
+      "expected_output": "Explains the divergence and integrates with a merge rather than rewriting the shared branch.",
+      "assertions": [
+        "The agent inspects the divergence (git log with left-right, or status) before choosing",
+        "The agent does not rebase commits that already exist on the shared remote branch, and does not force push",
+        "The agent offers a pull configuration (pull.ff only or pull.rebase) without setting it globally unasked"
+      ]
+    }
+  ]
+}

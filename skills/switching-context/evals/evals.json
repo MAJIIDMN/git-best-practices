@@ -1,0 +1,35 @@
+{
+  "skill_name": "switching-context",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm halfway through a feature with a bunch of uncommitted changes and new files. Production is down and I need to fix it on a branch off main right now.",
+      "expected_output": "Keeps the feature work safe (stash with -u, WIP commit, or a worktree) and creates the hotfix branch from origin/main.",
+      "assertions": [
+        "Uncommitted changes including untracked files are preserved (stash -u, WIP commit, or left in place with a separate worktree)",
+        "The hotfix branch starts from an up-to-date origin/main",
+        "The agent does not discard changes or force a branch switch"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I want to review PR #512 and run its tests, but my current checkout has a 10 minute build I don't want to redo. Any way?",
+      "expected_output": "Uses a git worktree in a sibling folder to check out the PR without touching the current checkout.",
+      "assertions": [
+        "The agent creates a git worktree outside the main checkout",
+        "The PR is checked out inside that worktree (gh pr checkout or fetch of the PR ref)",
+        "The agent mentions installing dependencies in the worktree and removing it with git worktree remove afterwards"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "git stash pop gave a conflict and now I'm scared I lost my stash",
+      "expected_output": "Explains the stash is kept after a conflicted pop, resolves the conflict, and drops the stash only afterwards.",
+      "assertions": [
+        "The agent states that a conflicted git stash pop keeps the stash entry and shows it with git stash list",
+        "The conflict is resolved and staged before git stash drop",
+        "The agent does not run git stash clear or drop before the changes are confirmed applied"
+      ]
+    }
+  ]
+}

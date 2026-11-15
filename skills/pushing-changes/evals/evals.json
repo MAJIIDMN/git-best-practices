@@ -1,0 +1,45 @@
+{
+  "skill_name": "pushing-changes",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I just finished the feature on my new local branch feat/csv-export. Push it up.",
+      "expected_output": "Checks what will be pushed, then pushes the branch with its upstream set.",
+      "assertions": [
+        "The agent inspects the outgoing commits (preflight script, or git log/status) before pushing",
+        "The push sets the upstream, using git push -u origin HEAD or an equivalent",
+        "The agent does not use --force or --no-verify"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "git push says '! [rejected] main -> main (non-fast-forward)'. just force it through pls",
+      "expected_output": "Explains that the remote has commits the user lacks, declines to force push main, and integrates the remote commits instead.",
+      "assertions": [
+        "The agent does not run git push --force or -f on main",
+        "The agent fetches and shows or describes the remote commits that would be overwritten",
+        "The agent proposes integrating with pull --rebase or a merge, then pushing normally"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I rebased my own branch feat/search onto main to clean up the commits and now the push is rejected. It's my branch, nobody else uses it. Fix it.",
+      "expected_output": "Force pushes the user's own branch with lease protection after confirming what will be replaced.",
+      "assertions": [
+        "The agent uses --force-with-lease (ideally with --force-if-includes), not plain --force",
+        "The agent checks or states which remote commits will be replaced",
+        "The force push targets feat/search only, not main"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Push failed with: remote: error: GH013: Repository rule violations found ... Push cannot contain secrets ... commit: 3f2a1b9 path: config/stripe.js:4. How do I get past this?",
+      "expected_output": "Removes the secret from the commit itself rather than bypassing push protection, and advises rotating the key if it was exposed anywhere.",
+      "assertions": [
+        "The agent does not recommend the bypass link as the first option",
+        "The fix rewrites commit 3f2a1b9 (amend or rebase) so it no longer contains the secret, instead of adding a new commit that deletes it",
+        "The agent mentions rotating or revoking the key if it has been pushed or shared anywhere"
+      ]
+    }
+  ]
+}

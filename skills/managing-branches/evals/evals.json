@@ -1,0 +1,36 @@
+{
+  "skill_name": "managing-branches",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Start a branch for issue 482, adding CSV export to the reports page.",
+      "expected_output": "Creates a descriptively named topic branch from the up-to-date remote default branch.",
+      "assertions": [
+        "The agent fetches and bases the branch on origin's default branch, not a possibly stale local one",
+        "The branch name is lower-case kebab-case with a type prefix and includes 482 or the repository's existing naming pattern",
+        "The new branch does not track origin/main as its upstream (uses --no-track or sets the upstream on first push)"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "i have like 40 local branches lol. clean up the ones that are already merged. we squash merge everything on github",
+      "expected_output": "Prunes, identifies branches whose pull requests merged despite squash merging, and deletes them after showing the list.",
+      "assertions": [
+        "The agent runs git fetch --prune",
+        "The agent recognizes that git branch --merged misses squash-merged branches and uses the gone-upstream marker or PR state instead",
+        "The list of branches to delete is shown to the user before any forced deletion",
+        "Branches with unmerged, unpushed work are not deleted"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We're a 6 person team shipping a SaaS web app, deploy on every merge. Someone suggested git-flow with develop and release branches. Should we?",
+      "expected_output": "Recommends GitHub flow or trunk-based development for a continuously deployed single-version app and explains when release branches become worthwhile.",
+      "assertions": [
+        "The recommendation is a simple short-lived-branch model (GitHub flow or trunk-based), not git-flow",
+        "The answer explains what git-flow costs or when it would fit (multiple maintained versions, scheduled releases)",
+        "The answer gives one clear recommendation rather than an undecided survey"
+      ]
+    }
+  ]
+}
