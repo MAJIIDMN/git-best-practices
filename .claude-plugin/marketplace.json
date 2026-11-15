@@ -6,7 +6,7 @@
   },
   "plugins": [
     {
-      "name": "git-best-practices",
+      "name": "git-skill",
       "source": "./",
       "description": "Agent Skills for git and git hosting best practices: commits, pushes, rollbacks, pull requests, releases, and repository hygiene on GitHub, GitLab and others."
     }

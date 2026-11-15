@@ -26,11 +26,16 @@ npx git-best-practices -g
 npx skills add MAJIIDMN/git-best-practices
 ```
 
-Claude Code plugin (type inside a session, Claude Code 2.1.275+):
+Claude Code plugin (type inside a session). The plugin is named `git-skill`, so its skills
+appear with that prefix, such as `git-skill:undoing-changes` and `/git-skill:pushing-changes`:
 
 ```
-/plugin install git-best-practices --marketplace MAJIIDMN/git-best-practices
+/plugin marketplace add MAJIIDMN/git-best-practices
+/plugin install git-skill@git-best-practices
 ```
+
+The npm and `skills` installs copy plain skill folders, which have no prefix (skill names may
+only contain lower-case letters, digits and hyphens), so there they are `/undoing-changes`.
 
 Installer options: `npx git-best-practices --list` shows the skills,
 `npx git-best-practices pushing-changes undoing-changes` installs only those, `--agents`
@@ -38,7 +43,8 @@ installs into `.agents/skills` (Codex, Cursor and others), `--force` overwrites 
 
 Open a new agent session afterwards. The skills trigger on their own when a request matches,
 for example "push this branch", "undo my last commit", or "open a PR for this". In Claude Code
-they can also be called directly, e.g. `/undoing-changes`.
+they can also be called directly, e.g. `/git-skill:undoing-changes` (plugin) or
+`/undoing-changes` (npm or `skills` install).
 
 ## Skills
 
