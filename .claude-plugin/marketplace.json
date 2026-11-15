@@ -1,0 +1,14 @@
+{
+  "name": "git-best-practices",
+  "description": "Agent Skills for git and git hosting best practices: commits, pushes, rollbacks, pull requests, releases, and repository hygiene on GitHub, GitLab and others.",
+  "owner": {
+    "name": "MAJIIDMN"
+  },
+  "plugins": [
+    {
+      "name": "git-best-practices",
+      "source": "./",
+      "description": "Agent Skills for git and git hosting best practices: commits, pushes, rollbacks, pull requests, releases, and repository hygiene on GitHub, GitLab and others."
+    }
+  ]
+}

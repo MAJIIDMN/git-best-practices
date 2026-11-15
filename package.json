@@ -1,0 +1,53 @@
+{
+  "name": "git-best-practices",
+  "version": "0.1.0",
+  "description": "Agent Skills for git and git hosting best practices: commits, pushes, rollbacks, pull requests, releases, and repository hygiene on GitHub, GitLab and others.",
+  "type": "module",
+  "bin": {
+    "git-best-practices": "bin/install.mjs"
+  },
+  "files": [
+    "skills",
+    "bin",
+    ".claude-plugin"
+  ],
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "test": "node --test",
+    "check": "node scripts/validate.mjs --strict && node --test",
+    "version": "node scripts/sync-version.mjs && git add .claude-plugin/plugin.json",
+    "prepublishOnly": "npm run check"
+  },
+  "keywords": [
+    "agent-skills",
+    "skills",
+    "claude-code",
+    "claude-skills",
+    "ai-agents",
+    "git",
+    "github",
+    "gitlab",
+    "commit",
+    "pull-request",
+    "merge-request",
+    "conventional-commits",
+    "git-workflow",
+    "best-practices"
+  ],
+  "author": "MAJIIDMN",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MAJIIDMN/git-best-practices.git"
+  },
+  "homepage": "https://github.com/MAJIIDMN/git-best-practices#readme",
+  "bugs": {
+    "url": "https://github.com/MAJIIDMN/git-best-practices/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "yaml": "^2.9.1"
+  }
+}

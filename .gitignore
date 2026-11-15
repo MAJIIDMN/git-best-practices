@@ -1,0 +1,12 @@
+node_modules/
+*.tgz
+*.zip
+.DS_Store
+.env
+.env.*
+
+# Skill evaluation results
+*-workspace/
+
+# Local Claude Code settings
+.claude/settings.local.json

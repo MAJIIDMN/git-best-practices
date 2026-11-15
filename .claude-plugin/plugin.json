@@ -1,0 +1,26 @@
+{
+  "name": "git-best-practices",
+  "version": "0.1.0",
+  "description": "Agent Skills for git and git hosting best practices: commits, pushes, rollbacks, pull requests, releases, and repository hygiene on GitHub, GitLab and others.",
+  "author": {
+    "name": "MAJIIDMN",
+    "url": "https://github.com/MAJIIDMN"
+  },
+  "homepage": "https://github.com/MAJIIDMN/git-best-practices#readme",
+  "repository": "https://github.com/MAJIIDMN/git-best-practices",
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "skills",
+    "ai-agents",
+    "git",
+    "github",
+    "gitlab",
+    "commit",
+    "pull-request",
+    "merge-request",
+    "conventional-commits",
+    "git-workflow",
+    "best-practices"
+  ]
+}
