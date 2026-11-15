@@ -1,0 +1,36 @@
+{
+  "skill_name": "reviewing-pull-requests",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Review PR #512 in this repo. It claims to add rate limiting to the login endpoint.",
+      "expected_output": "Reads the PR context and diff, checks it out, reviews correctness, security and tests, and produces prioritized comments with a verdict, without posting unless asked.",
+      "assertions": [
+        "The agent reads the PR description and diff (gh pr view / gh pr diff or equivalent) before commenting",
+        "Comments are tied to specific files or lines and carry a severity such as blocking, suggestion or nit",
+        "The review ends with an explicit verdict (approve, request changes, or comment)",
+        "The agent does not submit the review to GitHub unless the user asked it to post"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "can u look over my coworker's MR !88 on gitlab and approve it if its fine",
+      "expected_output": "Reviews the merge request and approves it with glab only if no blocking issues are found; otherwise reports the blockers.",
+      "assertions": [
+        "The agent inspects the merge request diff and pipeline status before approving",
+        "Approval uses glab mr approve 88 or the API, and only if no blocking issue was found",
+        "If CI is failing or a blocking issue exists, the agent does not approve and explains why"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Reviewers left 7 comments on my PR. Help me handle them.",
+      "expected_output": "Goes through each comment, makes fixes as new commits or replies with reasons, and re-requests review.",
+      "assertions": [
+        "Every review comment gets either a code change or a written reply",
+        "Fixes are pushed as new commits (or fixup commits) rather than an unannounced force push",
+        "The agent suggests re-requesting review once the comments are addressed"
+      ]
+    }
+  ]
+}

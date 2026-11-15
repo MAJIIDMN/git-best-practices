@@ -1,0 +1,47 @@
+{
+  "skill_name": "creating-pull-requests",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Open a PR for my branch fix/invoice-rounding. It fixes issue #231 where invoice totals were off by a cent because we rounded each line instead of the total. I added a unit test.",
+      "expected_output": "Pushes the branch and creates a pull request with an imperative title and a description covering what, why, testing, and a closing keyword for #231.",
+      "assertions": [
+        "The agent reviews the outgoing commits or diff before creating the PR",
+        "The title describes the fix in imperative form and is not just the branch name",
+        "The description contains 'Closes #231' or 'Fixes #231'",
+        "The description explains the cause (rounding per line) and how it was tested",
+        "The PR is created non-interactively with a body file or body flag"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "make an MR on gitlab for this branch, target develop, draft for now",
+      "expected_output": "Creates a draft GitLab merge request targeting develop with glab or push options.",
+      "assertions": [
+        "The merge request targets develop",
+        "The merge request is a draft",
+        "The command is non-interactive (glab mr create with --yes and a title/description, or git push options)"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "My branch has 2,300 lines changed: a new payments provider, a refactor of the order service it needed, and some renamed test files. Open a PR.",
+      "expected_output": "Recommends splitting into smaller pull requests (refactor, renames, feature) or stacking them before opening, and explains how.",
+      "assertions": [
+        "The agent flags the size and mixed purposes before opening one large PR",
+        "The proposed split separates the refactor, the mechanical renames and the payments feature",
+        "The agent explains stacking or ordering the PRs so dependencies are reviewed first"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Write the description for my PR. The repo has a .github/pull_request_template.md with sections Summary, Type of change, Checklist.",
+      "expected_output": "A description that follows the repository's own template sections rather than a generic one.",
+      "assertions": [
+        "The description uses the Summary, Type of change and Checklist sections from the repository template",
+        "The agent reads the template file before writing",
+        "The description does not consist of a list of changed files"
+      ]
+    }
+  ]
+}

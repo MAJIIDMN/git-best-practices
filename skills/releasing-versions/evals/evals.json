@@ -1,0 +1,35 @@
+{
+  "skill_name": "releasing-versions",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Cut a new release. Last tag is v1.4.2. Since then we merged two feat: commits and a handful of fix: commits. Publish it on GitHub.",
+      "expected_output": "Determines v1.5.0, updates version and changelog, creates an annotated tag, pushes only that tag, and publishes a GitHub release as draft first.",
+      "assertions": [
+        "The next version is 1.5.0 (minor bump), derived from the commits",
+        "The tag is annotated or signed (git tag -a or -s), not lightweight",
+        "Only the new tag is pushed (not git push --tags)",
+        "The GitHub release is created with release notes, using --verify-tag or an existing pushed tag"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "oops I tagged v2.3.0 on the wrong commit and pushed it yesterday, the npm package went out too. just move the tag",
+      "expected_output": "Declines to move a published, consumed tag and recommends releasing v2.3.1 and marking v2.3.0 as bad.",
+      "assertions": [
+        "The agent does not force-move or delete and recreate the published tag",
+        "The agent explains that consumers and registries already hold v2.3.0",
+        "The agent recommends a new patch version and deprecating or annotating the bad release"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We're at 0.8.1 and the next release removes a public function. Is that 1.0.0?",
+      "expected_output": "Explains that under semver 0.x a breaking change bumps the minor version (0.9.0) and that 1.0.0 is a deliberate stability declaration.",
+      "assertions": [
+        "The answer states that 0.9.0 is the semver-compliant bump for a breaking change at 0.x",
+        "The answer explains that going to 1.0.0 is a choice signalling a stable public API, not required by the change"
+      ]
+    }
+  ]
+}

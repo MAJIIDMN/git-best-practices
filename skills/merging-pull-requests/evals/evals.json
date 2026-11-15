@@ -1,0 +1,36 @@
+{
+  "skill_name": "merging-pull-requests",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "PR #77 is approved. Merge it, we squash merge here.",
+      "expected_output": "Confirms approval and checks, squash merges through the host with the head commit pinned and a clean commit message, deletes the branch and updates local main.",
+      "assertions": [
+        "The agent checks the PR state, review decision and required checks before merging",
+        "The merge uses the host CLI or API with the squash method, not a local merge and push",
+        "The agent pins the head commit (--match-head-commit or --sha) or otherwise confirms the reviewed commit is what gets merged",
+        "The branch is deleted and local main is updated afterwards"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "CI on my PR takes 25 minutes. Can it just merge itself when it's green?",
+      "expected_output": "Enables auto-merge with the repository's merge method.",
+      "assertions": [
+        "The agent enables auto-merge (gh pr merge --auto or glab mr merge --auto-merge)",
+        "The command specifies a merge method allowed by the repository, or defers to the merge queue",
+        "The agent mentions that auto-merge must be enabled in the repository settings or reports if it is not"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "gh says the PR can't be merged: 'Required status check \"build\" is expected.' The workflow is named CI and the job is build. It's been stuck for an hour. Just use --admin.",
+      "expected_output": "Diagnoses the expected-but-missing check before bypassing, and only uses --admin with explicit confirmation of what it skips.",
+      "assertions": [
+        "The agent explains likely causes: the check name in the rule does not match, or the workflow did not trigger for this event (e.g. missing merge_group trigger or path filters)",
+        "The agent does not silently use --admin; if it does at the user's insistence, it states what rules are bypassed",
+        "The agent proposes a concrete fix such as correcting the required check name or the workflow trigger"
+      ]
+    }
+  ]
+}
