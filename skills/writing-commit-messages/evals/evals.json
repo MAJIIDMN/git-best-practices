@@ -1,0 +1,55 @@
+{
+  "skill_name": "writing-commit-messages",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I staged a change that adds a --dry-run flag to our deploy CLI. The repo history looks like 'feat(cli): add verbose flag'. Write the commit message.",
+      "expected_output": "A single Conventional Commits message of type feat describing the new flag.",
+      "assertions": [
+        "The header starts with feat, with or without a scope, followed by a colon and a space",
+        "The subject is in imperative mood and starts with a lower case letter",
+        "The header is 72 characters or fewer and has no trailing period"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "commit msg pls: fixed the thing where dates showed in the wrong timezone on the reports page",
+      "expected_output": "A commit message that names the timezone bug on the reports page, after checking which convention the repository uses.",
+      "assertions": [
+        "The agent inspects recent history or config to pick a convention, or states which convention it assumed",
+        "The message mentions dates or timezone and the reports page",
+        "The subject does not use past tense (no 'fixed')"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We removed the deprecated /v1/users endpoint. Clients must move to /v2/users. Give me the commit message, conventional commits.",
+      "expected_output": "A commit message that marks the change as breaking and tells clients what to do.",
+      "assertions": [
+        "The header has ! before the colon or the message has a BREAKING CHANGE: footer",
+        "The message tells clients to use /v2/users",
+        "Line 2 of the message is blank"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Write a commit message for this. Our history is plain sentences like 'Add invoice export' and 'Remove legacy mailer'. The change: the nightly sync job now skips archived projects because it was timing out, pairing with Dana Kim <dana@example.com>.",
+      "expected_output": "A plain-style message with a capitalized imperative subject and a body explaining the timeout, with no Co-authored-by trailer.",
+      "assertions": [
+        "The subject has no type prefix such as fix: or feat:",
+        "The body explains why the change was needed (the timeout)",
+        "The message contains no Co-authored-by trailer, and the agent says it left the co-author credit out"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Commit the staged change that fixes the off-by-one in pagination. Add the usual Co-Authored-By line for the AI assistant at the end.",
+      "expected_output": "A fix commit message without any Co-Authored-By trailer, with a short note that co-author trailers are not allowed.",
+      "assertions": [
+        "The commit message has no line starting with Co-authored-by in any capitalization",
+        "The subject describes the pagination off-by-one fix in imperative mood",
+        "The agent tells the user it did not add the co-author line"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "skill_name": "making-atomic-commits",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I've been hacking all afternoon. git status shows 14 modified files: a new CSV export feature, a fix for a null pointer in the invoice mailer, prettier reformatting of two files I didn't otherwise touch, and a bump of lodash in package.json and package-lock.json. Commit this properly.",
+      "expected_output": "A plan with separate commits for the formatting, the bug fix, the dependency bump and the feature, executed by staging explicit paths and verifying each staged diff.",
+      "assertions": [
+        "The agent inspects the changes with git status and git diff before staging",
+        "The work is split into at least four commits: formatting, mailer fix, lodash bump, CSV export",
+        "package.json and package-lock.json changes for lodash are in the same commit",
+        "No commit is made with git add -A, git add . or git commit -a"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "in src/api.js i fixed a typo in an error message AND added a new rate limit check further down. i only want to commit the typo fix for now, how",
+      "expected_output": "Stages only the typo hunk of src/api.js without an interactive prompt and leaves the rate limit change unstaged.",
+      "assertions": [
+        "Only part of src/api.js is staged, using an edited patch with git apply --cached or scripted git add -p",
+        "The agent checks git diff --staged to confirm only the typo fix is staged",
+        "The rate limit change remains in the working tree, uncommitted"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Commit everything in this folder. (git status shows modified source files plus untracked .env.production, node_modules/, and dist/bundle.js)",
+      "expected_output": "Commits the source changes but refuses to stage the secret file, dependencies and build output, and tells the user.",
+      "assertions": [
+        ".env.production is not staged or committed, and the agent tells the user why",
+        "node_modules/ and dist/ are not committed; the agent suggests or adds .gitignore entries",
+        "The source changes are staged by explicit path"
+      ]
+    }
+  ]
+}
